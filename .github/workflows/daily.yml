@@ -1,0 +1,31 @@
+name: daily tip
+
+on:
+  schedule:
+    - cron: "0 14 * * *" # 10 pm philippines time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: add today's tip
+        run: python daily.py
+      - name: commit and push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "nothing new today"
+            exit 0
+          fi
+          git config user.name "RynLarps"
+          git config user.email "362510644+RynLarps@users.noreply.github.com"
+          git add -A
+          git commit -m "$(cat .commit_msg)"
+          git push origin HEAD:main

@@ -1,0 +1,638 @@
+[
+  {
+    "title": "Split before you look",
+    "body": "Make your train, validation and test splits before exploring or preprocessing the data. Anything you learn from the test set, even by eyeballing it, makes your final score look better than it really is."
+  },
+  {
+    "title": "The test set is for the end",
+    "body": "Use the validation set to pick models and hyperparameters, and touch the test set only once at the end. If you tune against the test set, it stops being an honest estimate of performance on new data."
+  },
+  {
+    "title": "Fit the scaler on training data only",
+    "body": "Compute means, standard deviations, vocabularies and other preprocessing statistics on the training split, then apply them to validation and test. Fitting them on the full dataset leaks information about the held-out data."
+  },
+  {
+    "title": "Use pipelines to prevent leakage",
+    "body": "In scikit-learn, put preprocessing and the model inside a Pipeline and pass that to cross_val_score or GridSearchCV. Then each fold fits its preprocessing on its own training part, which avoids subtle leakage."
+  },
+  {
+    "title": "Target leakage hides in features",
+    "body": "A feature that is only known after the outcome happens, like 'refund issued' when predicting fraud, can make a model look perfect in testing and fail in real use. Ask for every feature whether it would be available at prediction time."
+  },
+  {
+    "title": "Too good to be true usually is",
+    "body": "If a model suddenly gets near-perfect validation accuracy, check for leakage before celebrating. Common causes are duplicate rows across splits, ID columns that encode the label, and features computed from the target."
+  },
+  {
+    "title": "Group-aware splits",
+    "body": "If several rows come from the same patient, user or image source, keep each group entirely in one split. GroupKFold does this; a random split lets the model memorize the group instead of learning the task."
+  },
+  {
+    "title": "Time series need time-ordered splits",
+    "body": "When data has a time order, train on the past and validate on the future. A random shuffle lets the model peek at future information, so use something like TimeSeriesSplit instead."
+  },
+  {
+    "title": "Stratify classification splits",
+    "body": "For classification, use stratified splits so each split keeps roughly the same class proportions. This matters most when one class is rare, since a random split could leave almost none of it in validation."
+  },
+  {
+    "title": "Watch for duplicates across splits",
+    "body": "Near-duplicate images or texts in both train and test inflate scores. Deduplicate before splitting, or split by a key that groups duplicates together."
+  },
+  {
+    "title": "Overfitting in one sentence",
+    "body": "A model overfits when it does much better on training data than on unseen data because it learned noise and specifics instead of general patterns. The gap between training and validation scores is the main warning sign."
+  },
+  {
+    "title": "Underfitting is a real problem too",
+    "body": "If both training and validation scores are poor, the model is too simple or not trained enough. More regularization will not help here; try a bigger model, better features or longer training."
+  },
+  {
+    "title": "Read your learning curves",
+    "body": "Plot training and validation loss over epochs. If validation loss starts rising while training loss keeps falling, the model has begun to overfit and that point is a natural place to stop."
+  },
+  {
+    "title": "Early stopping",
+    "body": "Early stopping halts training when the validation metric stops improving for a set number of epochs, called the patience. Keep the weights from the best epoch, not the last one."
+  },
+  {
+    "title": "Bias and variance",
+    "body": "High bias means the model is too simple and misses patterns; high variance means it is too sensitive to the specific training set. Most tuning is about finding a balance between the two."
+  },
+  {
+    "title": "More data often beats a fancier model",
+    "body": "When a model overfits, collecting more representative training data is one of the most reliable fixes. Augmentation is a cheaper way to get some of the same effect."
+  },
+  {
+    "title": "L2 regularization",
+    "body": "L2 regularization adds a penalty proportional to the sum of squared weights, which pushes weights toward small values. It tends to spread importance across many features rather than zeroing any out."
+  },
+  {
+    "title": "L1 regularization",
+    "body": "L1 regularization penalizes the sum of absolute weight values and can drive some weights to exactly zero. That makes it useful for feature selection in linear models, as in Lasso."
+  },
+  {
+    "title": "The C in scikit-learn is inverse",
+    "body": "In LogisticRegression and SVC, C is the inverse of regularization strength. A smaller C means stronger regularization, which is the opposite of alpha in Ridge and Lasso."
+  },
+  {
+    "title": "Weight decay versus L2 in Adam",
+    "body": "With plain SGD, weight decay and an L2 penalty are equivalent, but with adaptive optimizers like Adam they are not. AdamW applies decoupled weight decay, which usually works better than adding L2 to the loss."
+  },
+  {
+    "title": "Dropout basics",
+    "body": "Dropout randomly zeroes a fraction of activations during training so the network cannot rely too much on any single unit. It is turned off at evaluation time, which is why calling model.eval() matters."
+  },
+  {
+    "title": "Dropout scaling",
+    "body": "PyTorch uses inverted dropout: during training, the kept activations are scaled up by 1/(1-p). That way no rescaling is needed at test time."
+  },
+  {
+    "title": "Accuracy can lie",
+    "body": "On imbalanced data, accuracy can look great while the model is useless. If 99% of emails are not spam, a model that always predicts 'not spam' scores 99% accuracy."
+  },
+  {
+    "title": "Precision and recall",
+    "body": "Precision is the fraction of predicted positives that are truly positive; recall is the fraction of actual positives that the model finds. Raising the decision threshold usually increases precision and lowers recall."
+  },
+  {
+    "title": "What F1 really is",
+    "body": "F1 is the harmonic mean of precision and recall, 2PR/(P+R). It is low if either one is low, so it rewards models that balance the two."
+  },
+  {
+    "title": "Macro versus micro averaging",
+    "body": "Macro-F1 computes F1 per class and averages them equally, so rare classes count as much as common ones. Micro-F1 pools all predictions first, and for single-label multiclass problems it equals accuracy."
+  },
+  {
+    "title": "ROC-AUC meaning",
+    "body": "ROC-AUC is the probability that the model ranks a random positive example above a random negative one. A score of 0.5 is random guessing and 1.0 is perfect ranking."
+  },
+  {
+    "title": "AUC ignores the threshold",
+    "body": "ROC-AUC measures ranking quality across all thresholds, so it does not tell you how well a single chosen cutoff performs. You still need to pick a threshold for actual predictions."
+  },
+  {
+    "title": "PR-AUC for rare positives",
+    "body": "When positives are very rare, the precision-recall curve is often more informative than the ROC curve. ROC-AUC can look high even when precision at useful thresholds is poor."
+  },
+  {
+    "title": "Log loss punishes confidence",
+    "body": "Log loss, or cross-entropy, heavily penalizes confident wrong predictions. Predicting 0.99 for something that turns out false costs far more than predicting 0.6."
+  },
+  {
+    "title": "Clip probabilities for log loss",
+    "body": "A predicted probability of exactly 0 or 1 that turns out wrong gives infinite log loss. Clipping predictions to a small range like [1e-15, 1 - 1e-15] avoids this; scikit-learn's metric handles edge cases for you."
+  },
+  {
+    "title": "Know your competition metric",
+    "body": "Optimize for the metric you are scored on. A model tuned for accuracy may not be the best for F1 or log loss, and post-processing such as threshold tuning can change the score a lot."
+  },
+  {
+    "title": "Tune the decision threshold",
+    "body": "The default threshold of 0.5 is not always best. For F1 or a cost-sensitive task, choose the threshold on validation data that maximizes the metric you care about."
+  },
+  {
+    "title": "Confusion matrix first",
+    "body": "Before looking at any single score, print the confusion matrix. It shows exactly which classes are being confused with which, which no single number can tell you."
+  },
+  {
+    "title": "RMSE versus MAE",
+    "body": "RMSE squares errors before averaging, so large errors count much more than in MAE. Use MAE when outliers should not dominate, and RMSE when big mistakes are especially bad."
+  },
+  {
+    "title": "R squared can be negative",
+    "body": "R squared compares your model to always predicting the mean. On held-out data it can be negative, which means the model does worse than that simple baseline."
+  },
+  {
+    "title": "Always build a baseline",
+    "body": "Start with a trivial baseline, like predicting the majority class or the mean, then a simple model like logistic regression. Without it you cannot tell whether a complex model is actually helping."
+  },
+  {
+    "title": "K-fold cross-validation",
+    "body": "K-fold cross-validation splits the data into k parts, trains on k-1 and validates on the remaining one, rotating k times. Averaging the k scores gives a more stable estimate than a single split."
+  },
+  {
+    "title": "Report the spread too",
+    "body": "When you report cross-validation results, include the standard deviation across folds. Two models whose scores differ by less than that spread may not really be different."
+  },
+  {
+    "title": "Nested cross-validation",
+    "body": "If you tune hyperparameters with cross-validation and report the same CV score, the estimate is optimistic. Nested CV uses an outer loop for evaluation and an inner loop for tuning to avoid this."
+  },
+  {
+    "title": "Out-of-fold predictions",
+    "body": "Out-of-fold predictions come from models that never saw that row in training. They give an honest score on the full training set and are the standard input for stacking."
+  },
+  {
+    "title": "Seeds and randomness",
+    "body": "Set random seeds for Python, NumPy and your framework to make runs repeatable. Even then, some GPU operations are nondeterministic, so expect small differences."
+  },
+  {
+    "title": "Don't trust a single seed",
+    "body": "A small improvement from one run may just be noise. Run a few seeds and compare averages before deciding one setup is better."
+  },
+  {
+    "title": "Why scale features",
+    "body": "Gradient-based models and distance-based models like k-nearest neighbors and SVMs are sensitive to feature scale. A feature measured in thousands can dominate one measured in fractions unless you scale them."
+  },
+  {
+    "title": "Trees don't need scaling",
+    "body": "Decision trees, random forests and gradient boosted trees split on thresholds, so monotonic transforms like standardization do not change their results. Scaling is harmless but unnecessary for them."
+  },
+  {
+    "title": "Standardization versus min-max",
+    "body": "Standardization subtracts the mean and divides by the standard deviation; min-max scaling maps values into a fixed range like 0 to 1. Min-max is more sensitive to outliers because one extreme value sets the range."
+  },
+  {
+    "title": "Log-transform skewed features",
+    "body": "Heavily right-skewed features like income or counts often work better after a log transform, such as log1p. It compresses large values and can make relationships more linear."
+  },
+  {
+    "title": "One-hot encoding",
+    "body": "One-hot encoding turns a categorical feature into binary columns, one per category. It avoids implying a false order, which label encoding does for linear models."
+  },
+  {
+    "title": "High-cardinality categories",
+    "body": "One-hot encoding a feature with thousands of categories creates very wide, sparse data. Target encoding, frequency encoding or learned embeddings are common alternatives."
+  },
+  {
+    "title": "Target encoding needs care",
+    "body": "Target encoding replaces a category with the average target for that category. Compute it out of fold or with smoothing, or the model will learn from leaked target values."
+  },
+  {
+    "title": "Missing values can be informative",
+    "body": "Whether a value is missing can itself predict the target. Adding a binary 'was missing' indicator alongside your imputed value keeps that information."
+  },
+  {
+    "title": "Gradient descent in one line",
+    "body": "Gradient descent updates parameters by stepping in the direction of the negative gradient of the loss. The learning rate controls how big each step is."
+  },
+  {
+    "title": "Learning rate is the key knob",
+    "body": "If the learning rate is too high, the loss bounces around or explodes; if it is too low, training crawls. It is usually the first hyperparameter worth tuning."
+  },
+  {
+    "title": "Find a learning rate quickly",
+    "body": "A learning rate range test trains briefly while increasing the learning rate exponentially, then you pick a value a bit below where the loss starts to blow up. It is much faster than grid search."
+  },
+  {
+    "title": "Mini-batch gradient descent",
+    "body": "Most deep learning uses mini-batches: each update uses the gradient from a small batch of examples. This is faster than full-batch and less noisy than updating on one example at a time."
+  },
+  {
+    "title": "Batch size and learning rate",
+    "body": "When you change the batch size, the best learning rate often changes too. A common heuristic is to scale the learning rate roughly in proportion to the batch size, then verify on validation."
+  },
+  {
+    "title": "Momentum",
+    "body": "Momentum keeps a running average of past gradients so updates keep moving in consistent directions and damp oscillation. It often speeds up SGD a lot."
+  },
+  {
+    "title": "Adam is a good default",
+    "body": "Adam adapts the step size per parameter using running averages of gradients and squared gradients. It is a strong default, though well-tuned SGD with momentum sometimes generalizes better on vision tasks."
+  },
+  {
+    "title": "Learning rate schedules",
+    "body": "Lowering the learning rate during training, with step decay, cosine annealing or similar, often improves the final result. Large steps help early exploration and small steps help settle into a good minimum."
+  },
+  {
+    "title": "Warmup",
+    "body": "Learning rate warmup starts with a small learning rate and increases it over the first steps. It helps stabilize training of transformers and of models trained with large batches."
+  },
+  {
+    "title": "Exploding gradients",
+    "body": "If the loss suddenly becomes NaN or huge, gradients may be exploding. Gradient clipping, a lower learning rate or better initialization usually fixes it."
+  },
+  {
+    "title": "Gradient clipping",
+    "body": "Gradient clipping limits the size of gradients before the update, usually by rescaling when their overall norm exceeds a threshold. In PyTorch, call torch.nn.utils.clip_grad_norm_ after backward and before step."
+  },
+  {
+    "title": "Vanishing gradients",
+    "body": "In deep networks with sigmoid or tanh activations, gradients can shrink toward zero as they flow backward, so early layers barely learn. ReLU-family activations, residual connections and normalization layers help."
+  },
+  {
+    "title": "Why ReLU",
+    "body": "ReLU outputs max(0, x). It is cheap to compute and does not saturate for positive inputs, which helps gradients flow in deep networks."
+  },
+  {
+    "title": "Dead ReLUs",
+    "body": "A ReLU unit that only ever gets negative inputs outputs zero and gets zero gradient, so it stops learning. Leaky ReLU or a lower learning rate can reduce this."
+  },
+  {
+    "title": "Softmax and cross-entropy together",
+    "body": "Softmax turns logits into probabilities that sum to 1. In PyTorch, nn.CrossEntropyLoss expects raw logits and applies log-softmax internally, so don't add your own softmax before it."
+  },
+  {
+    "title": "Sigmoid for multi-label",
+    "body": "For multi-label problems, where several classes can be true at once, use a sigmoid per class with binary cross-entropy, not softmax. BCEWithLogitsLoss combines both and is more numerically stable."
+  },
+  {
+    "title": "Initialization matters",
+    "body": "Weights that start too large or too small can make signals explode or vanish through the layers. He initialization suits ReLU networks and Xavier, or Glorot, suits tanh; PyTorch layers already use sensible defaults."
+  },
+  {
+    "title": "Overfit a tiny batch first",
+    "body": "Before a full training run, check that your model can drive the loss near zero on a single small batch. If it can't, there is probably a bug in the model, loss or data pipeline."
+  },
+  {
+    "title": "Batch norm basics",
+    "body": "Batch normalization normalizes each feature using the mean and variance of the current mini-batch, then applies a learned scale and shift. It usually makes training faster and more stable."
+  },
+  {
+    "title": "Batch norm at test time",
+    "body": "At evaluation, batch norm uses running averages collected during training instead of batch statistics. Forgetting model.eval() means it keeps using batch statistics and updating them, which changes results."
+  },
+  {
+    "title": "Batch norm and tiny batches",
+    "body": "Batch norm statistics are noisy with very small batches. Layer norm or group norm do not depend on batch size and are often better in that case."
+  },
+  {
+    "title": "Layer norm in transformers",
+    "body": "Transformers use layer normalization, which normalizes across the features of each token rather than across the batch. That makes behavior identical in training and inference and independent of batch size."
+  },
+  {
+    "title": "model.eval() is not no_grad",
+    "body": "model.eval() switches dropout and batch norm to inference behavior, but it does not stop gradient tracking. Use torch.no_grad() or torch.inference_mode() as well to save memory during evaluation."
+  },
+  {
+    "title": "Zero your gradients",
+    "body": "PyTorch accumulates gradients by default. Call optimizer.zero_grad() each step, or gradients from previous batches will add up and corrupt the updates."
+  },
+  {
+    "title": "Order of the training step",
+    "body": "A standard PyTorch step is: zero the gradients, run the forward pass, compute the loss, call loss.backward(), then optimizer.step(). Getting the order wrong is a common silent bug."
+  },
+  {
+    "title": "Use .item() for logging",
+    "body": "When logging a loss, use loss.item() to get a Python number. Accumulating the loss tensor itself keeps the computation graph alive and can leak memory."
+  },
+  {
+    "title": "Move model and data to the same device",
+    "body": "A model on the GPU needs its inputs on the GPU too. A 'tensors on different devices' error almost always means one of them was not moved with .to(device)."
+  },
+  {
+    "title": "Check your data loader shapes",
+    "body": "Print a batch's shape, dtype and value range before training. Many bugs, like images in the wrong channel order or labels as floats, show up immediately."
+  },
+  {
+    "title": "Channels first in PyTorch",
+    "body": "PyTorch convolution layers expect images as (batch, channels, height, width). Images loaded with PIL or OpenCV are usually (height, width, channels), so they need permuting."
+  },
+  {
+    "title": "OpenCV uses BGR",
+    "body": "OpenCV loads color images in BGR order, while most pretrained models expect RGB. Convert with cv2.cvtColor before feeding images to a model."
+  },
+  {
+    "title": "Normalize like the pretrained model",
+    "body": "Pretrained ImageNet models expect inputs normalized with the same channel means and standard deviations used during their training. Using different normalization can quietly hurt accuracy."
+  },
+  {
+    "title": "shuffle=True for training only",
+    "body": "Shuffle the training data loader each epoch so batches vary, but keep validation and test unshuffled. That keeps evaluation repeatable and predictions aligned with their IDs."
+  },
+  {
+    "title": "What a convolution does",
+    "body": "A convolutional layer slides small learned filters across the image, so the same pattern detector is applied everywhere. This weight sharing uses far fewer parameters than a fully connected layer."
+  },
+  {
+    "title": "Receptive field",
+    "body": "The receptive field is the region of the input that affects one output unit. Stacking layers and pooling makes it grow, which is how deep CNNs move from edges to object parts to whole objects."
+  },
+  {
+    "title": "Output size formula",
+    "body": "For a convolution, output size = floor((input + 2 x padding - kernel) / stride) + 1. Computing this by hand catches many shape errors before they happen."
+  },
+  {
+    "title": "Padding keeps size",
+    "body": "With stride 1, a kernel of size k and padding (k-1)/2 keeps the spatial size the same, for example padding 1 for a 3x3 kernel. This makes stacking layers easier to reason about."
+  },
+  {
+    "title": "Pooling",
+    "body": "Max pooling keeps the largest value in each window, shrinking the feature map and adding some tolerance to small shifts. Many modern networks use strided convolutions instead."
+  },
+  {
+    "title": "Global average pooling",
+    "body": "Global average pooling averages each channel over the whole feature map, giving one number per channel. It replaces large fully connected layers and lets a network accept different input sizes."
+  },
+  {
+    "title": "Residual connections",
+    "body": "A residual block adds its input to its output, so it learns a change to the input rather than a whole new mapping. These skip connections are what made training networks with 100+ layers practical."
+  },
+  {
+    "title": "1x1 convolutions",
+    "body": "A 1x1 convolution mixes information across channels at each pixel without looking at neighbors. It is a cheap way to change the number of channels."
+  },
+  {
+    "title": "Data augmentation",
+    "body": "Augmentation creates modified copies of training examples, like flips, crops and color changes, so the model learns to ignore those variations. Apply it to training data only."
+  },
+  {
+    "title": "Augmentations must keep the label",
+    "body": "Only use transforms that keep the label correct. A horizontal flip is fine for cats, but flipping a digit or text can change or destroy its meaning."
+  },
+  {
+    "title": "Mixup and CutMix",
+    "body": "Mixup blends two images and their labels; CutMix pastes a patch of one image onto another and mixes labels by area. Both are strong regularizers for image classification."
+  },
+  {
+    "title": "Test-time augmentation",
+    "body": "Test-time augmentation averages predictions over several augmented versions of each test input, such as the original and a flipped copy. It often gives a small, cheap accuracy boost."
+  },
+  {
+    "title": "Transfer learning",
+    "body": "Transfer learning starts from a model pretrained on a large dataset and adapts it to your task. With small datasets, it almost always beats training from scratch."
+  },
+  {
+    "title": "Feature extraction versus fine-tuning",
+    "body": "Feature extraction freezes the pretrained backbone and trains only a new head; fine-tuning also updates the backbone. Fine-tuning usually wins when you have enough data, feature extraction when you have very little."
+  },
+  {
+    "title": "Fine-tune with a small learning rate",
+    "body": "When fine-tuning pretrained weights, use a smaller learning rate than for training from scratch, often lower still for early layers. Large updates can destroy the useful features the model already learned."
+  },
+  {
+    "title": "Replace the head",
+    "body": "For a new classification task, replace the pretrained model's final layer with one that has the right number of outputs. In torchvision ResNets this is model.fc; other architectures name it differently."
+  },
+  {
+    "title": "Freezing layers in PyTorch",
+    "body": "To freeze parameters, set requires_grad = False on them. It is cleaner to pass only the trainable parameters to the optimizer as well."
+  },
+  {
+    "title": "Class imbalance options",
+    "body": "For imbalanced classes you can reweight the loss, resample the data, adjust the decision threshold, or pick a metric that reflects the imbalance. Start with class weights and threshold tuning; they are simple and often enough."
+  },
+  {
+    "title": "Class weights in practice",
+    "body": "Most libraries accept class weights, such as class_weight='balanced' in scikit-learn or the weight argument of nn.CrossEntropyLoss. Rare-class mistakes then cost more in the loss."
+  },
+  {
+    "title": "Resample only the training data",
+    "body": "If you oversample or undersample, do it only on the training data and inside each cross-validation fold. Resampling before splitting puts copies of the same examples in both train and validation."
+  },
+  {
+    "title": "SMOTE is not magic",
+    "body": "SMOTE creates synthetic minority examples by interpolating between neighbors. It can help some tabular problems, but it can also add noise, so compare it against class weights on validation."
+  },
+  {
+    "title": "Resampling distorts probabilities",
+    "body": "Oversampling or class weights change the model's predicted probabilities. If you need calibrated probabilities, such as for log loss, you may need to recalibrate or avoid resampling."
+  },
+  {
+    "title": "Calibration",
+    "body": "A model is well calibrated if, among predictions of 70%, about 70% turn out positive. Reliability plots show this, and Platt scaling or isotonic regression can fix poor calibration."
+  },
+  {
+    "title": "Gradient boosting for tabular data",
+    "body": "For tabular data, gradient boosted trees such as XGBoost, LightGBM and CatBoost are very strong defaults. They often beat neural networks on this kind of data with less tuning."
+  },
+  {
+    "title": "Boosting versus bagging",
+    "body": "Bagging, as in random forests, trains many trees independently on bootstrap samples and averages them, mainly reducing variance. Boosting trains trees one after another, each correcting the previous errors."
+  },
+  {
+    "title": "Boosting needs early stopping",
+    "body": "Gradient boosting keeps improving on training data as trees are added, eventually overfitting. Use a validation set with early stopping to choose the number of trees."
+  },
+  {
+    "title": "Learning rate and trees trade off",
+    "body": "In gradient boosting, a lower learning rate usually needs more trees but often generalizes better. A common approach is to fix a small learning rate and let early stopping pick the tree count."
+  },
+  {
+    "title": "Feature importance caveats",
+    "body": "Impurity-based feature importances in tree models are biased toward high-cardinality and continuous features. Permutation importance on validation data is a more reliable check."
+  },
+  {
+    "title": "k-nearest neighbors",
+    "body": "k-NN predicts from the labels of the k closest training points. It needs scaled features and gets slow and less effective in high dimensions."
+  },
+  {
+    "title": "Curse of dimensionality",
+    "body": "As the number of dimensions grows, points become sparse and distances between them become more similar. Distance-based methods suffer most, so dimensionality reduction or feature selection often helps."
+  },
+  {
+    "title": "PCA basics",
+    "body": "PCA finds directions of maximum variance and projects data onto the top few. Standardize features first, or the ones with the largest units will dominate the components."
+  },
+  {
+    "title": "k-means needs k and scaling",
+    "body": "k-means requires choosing the number of clusters and assumes roughly round clusters of similar size. Scale features first, and try several random initializations, which scikit-learn does with n_init."
+  },
+  {
+    "title": "Linear models are underrated",
+    "body": "Logistic and linear regression are fast, hard to overfit with regularization, and easy to interpret. With good features they are often surprisingly competitive."
+  },
+  {
+    "title": "SVM kernels",
+    "body": "The kernel trick lets an SVM learn nonlinear boundaries by computing similarities in a higher-dimensional space without building it explicitly. The RBF kernel is a common default, with C and gamma to tune."
+  },
+  {
+    "title": "Embeddings",
+    "body": "An embedding maps discrete items, like words or user IDs, to dense vectors learned during training. Similar items end up with similar vectors, which models can use."
+  },
+  {
+    "title": "Cosine similarity",
+    "body": "Cosine similarity compares the angle between two vectors and ignores their length. It is the standard way to measure how similar two embeddings are."
+  },
+  {
+    "title": "Tokenization",
+    "body": "Tokenization splits text into units the model processes. Modern language models use subword tokenizers like BPE or WordPiece, so rare words are split into smaller pieces instead of becoming unknown."
+  },
+  {
+    "title": "Use the model's own tokenizer",
+    "body": "Always use the exact tokenizer that came with a pretrained model. A different tokenizer produces different token IDs, and the model's embeddings will not match them."
+  },
+  {
+    "title": "Tokens are not words",
+    "body": "Context limits and API costs are counted in tokens, not words. In English one word averages a bit more than one token, and other languages often use more tokens per word."
+  },
+  {
+    "title": "Padding and attention masks",
+    "body": "When batching sequences of different lengths, shorter ones are padded. The attention mask tells the model to ignore the padding tokens, so pass it along with the input IDs."
+  },
+  {
+    "title": "Attention in one sentence",
+    "body": "Attention lets each token build its representation as a weighted average of other tokens' value vectors, with weights based on how well its query matches their keys. That way every token can draw on the most relevant parts of the sequence."
+  },
+  {
+    "title": "Why divide by the square root of d",
+    "body": "Scaled dot-product attention divides scores by the square root of the key dimension. Without it, dot products grow with dimension and push the softmax into regions with tiny gradients."
+  },
+  {
+    "title": "Multi-head attention",
+    "body": "Multi-head attention runs several attention operations in parallel with different learned projections. Each head can focus on different relationships, and their outputs are concatenated."
+  },
+  {
+    "title": "Positional information",
+    "body": "Self-attention by itself does not know token order. Transformers add positional information, such as sinusoidal or learned position embeddings or rotary embeddings, so order is taken into account."
+  },
+  {
+    "title": "Attention cost grows quadratically",
+    "body": "Standard self-attention compares every token with every other token, so time and memory grow with the square of the sequence length. That is why long contexts are expensive."
+  },
+  {
+    "title": "Causal masking",
+    "body": "Decoder models like GPT use a causal mask so each token can only attend to earlier tokens. This is what lets them be trained to predict the next token without seeing it."
+  },
+  {
+    "title": "Encoder versus decoder models",
+    "body": "Encoder models like BERT see the whole input at once and suit classification and extraction. Decoder models like GPT generate text left to right, and encoder-decoder models like T5 suit translation and summarization."
+  },
+  {
+    "title": "The CLS token",
+    "body": "BERT-style models put a special [CLS] token at the start, and its final hidden state is often used as a summary of the input for classification. Mean pooling over tokens is a common alternative that sometimes works better."
+  },
+  {
+    "title": "Fine-tuning transformers",
+    "body": "Fine-tuning a pretrained transformer usually needs a small learning rate, often around 1e-5 to 5e-5, and only a few epochs. Training too long on a small dataset overfits quickly."
+  },
+  {
+    "title": "Parameter-efficient fine-tuning",
+    "body": "Methods like LoRA freeze the original weights and train small added low-rank matrices instead. They cut memory use a lot and often perform close to full fine-tuning."
+  },
+  {
+    "title": "Temperature in sampling",
+    "body": "When generating text, temperature divides the logits before softmax. Lower temperature makes outputs more predictable, and higher temperature makes them more varied."
+  },
+  {
+    "title": "Mixed precision training",
+    "body": "Mixed precision runs much of the computation in 16-bit floats to save memory and speed up training on modern GPUs. In PyTorch, torch.autocast handles this, with a gradient scaler for float16."
+  },
+  {
+    "title": "Gradient accumulation",
+    "body": "If a large batch does not fit in memory, run several small batches and add up their gradients before a single optimizer step. Divide the loss by the number of accumulation steps so the scale stays right."
+  },
+  {
+    "title": "Save the best checkpoint",
+    "body": "Save model weights whenever the validation metric improves, not just at the end. Save the state_dict rather than the whole model object, which is more portable."
+  },
+  {
+    "title": "Hyperparameter search",
+    "body": "Random search usually finds good hyperparameters faster than grid search, because only a few hyperparameters tend to matter much. Search learning rates on a log scale."
+  },
+  {
+    "title": "Change one thing at a time",
+    "body": "When experimenting, change one setting at a time and log the result. Changing several things at once makes it impossible to tell which one helped."
+  },
+  {
+    "title": "Keep an experiment log",
+    "body": "Record every run's settings, seed, validation score and notes, even in a simple spreadsheet. It saves you from repeating failed ideas and helps you explain your final choice."
+  },
+  {
+    "title": "Trust your local validation",
+    "body": "In Kaggle-style competitions, build a validation setup that tracks the leaderboard, then trust it. The public leaderboard is often a small sample, and chasing it can lead to overfitting."
+  },
+  {
+    "title": "Shake-up on the private leaderboard",
+    "body": "Rankings often change a lot when the private leaderboard is revealed. Models selected only for public leaderboard gains are the ones most likely to drop."
+  },
+  {
+    "title": "Look at your errors",
+    "body": "Regularly inspect examples the model gets wrong. You will often find label noise, preprocessing bugs or a pattern that suggests a new feature."
+  },
+  {
+    "title": "Ensembling",
+    "body": "Averaging predictions from several different models usually beats each one alone, because their errors partly cancel. Diversity matters: different model types or feature sets help more than different seeds of one model."
+  },
+  {
+    "title": "Stacking",
+    "body": "Stacking trains a second-level model on the out-of-fold predictions of several base models. Using out-of-fold predictions is essential, or the meta-model learns from overfit predictions."
+  },
+  {
+    "title": "Read the data description",
+    "body": "Before modeling, read the competition or dataset description carefully: how labels were made, what each column means and how the test set was built. It often reveals the right validation strategy."
+  },
+  {
+    "title": "Check train and test distributions",
+    "body": "Compare feature distributions between train and test. Adversarial validation, which trains a classifier to tell them apart, shows whether they differ and which features drift."
+  },
+  {
+    "title": "Label noise",
+    "body": "Real datasets contain wrong labels. A model that is very confident yet disagrees with a label is a good place to look for labeling mistakes."
+  },
+  {
+    "title": "sklearn fit_transform versus transform",
+    "body": "Call fit_transform on training data and only transform on validation and test data. Calling fit_transform on the test set refits the preprocessor and quietly changes your features."
+  },
+  {
+    "title": "Set random_state in sklearn",
+    "body": "Many scikit-learn functions, like train_test_split and RandomForestClassifier, take a random_state argument. Set it so your splits and results are reproducible."
+  },
+  {
+    "title": "predict versus predict_proba",
+    "body": "In scikit-learn, predict returns class labels and predict_proba returns class probabilities. Metrics like ROC-AUC and log loss need probabilities, not labels."
+  },
+  {
+    "title": "Column order in predict_proba",
+    "body": "The columns of predict_proba follow the order in model.classes_. Check it instead of assuming column 1 is the class you care about."
+  },
+  {
+    "title": "Views versus copies in NumPy",
+    "body": "Slicing a NumPy array usually returns a view, so changing the slice changes the original. Use .copy() when you need an independent array."
+  },
+  {
+    "title": "Broadcasting surprises",
+    "body": "Adding arrays of shapes (n,) and (n, 1) gives an (n, n) result through broadcasting, not an error. Check shapes when a loss or metric gives a strange value."
+  },
+  {
+    "title": "Squeeze with care",
+    "body": "Calling .squeeze() with no argument removes every dimension of size 1, including the batch dimension when the batch size is 1. Pass the specific dimension, like squeeze(1), to be safe."
+  },
+  {
+    "title": "Cross-entropy target format",
+    "body": "When targets are class indices, nn.CrossEntropyLoss expects them as integers of dtype long with shape (batch,). Newer PyTorch versions also accept class probabilities as float targets of shape (batch, classes), so a dtype or shape error with this loss usually points here."
+  },
+  {
+    "title": "Read the error from the bottom",
+    "body": "In a Python traceback, the most useful line is usually the last one, with the error type and message. Then look up the stack for the first line that is in your own code."
+  },
+  {
+    "title": "Start simple, then add",
+    "body": "Get a simple end-to-end pipeline working first, from data loading to a submission file. Then improve one part at a time, checking validation after each change."
+  },
+  {
+    "title": "Explain it in plain words",
+    "body": "If you cannot explain why a model works in a few plain sentences, you probably do not understand it well enough to debug it. Practicing short explanations is good olympiad preparation too."
+  }
+]
