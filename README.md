@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 2** · Dec 10, 2026
+**Day 3** · Dec 11, 2026
 
-### The test set is for the end
+### Fit the scaler on training data only
 
-Use the validation set to pick models and hyperparameters, and touch the test set only once at the end. If you tune against the test set, it stops being an honest estimate of performance on new data.
+Compute means, standard deviations, vocabularies and other preprocessing statistics on the training split, then apply them to validation and test. Fitting them on the full dataset leaks information about the held-out data.
 <!-- today:end -->
