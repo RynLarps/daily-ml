@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 3** · Dec 11, 2026
+**Day 4** · Dec 12, 2026
 
-### Fit the scaler on training data only
+### Use pipelines to prevent leakage
 
-Compute means, standard deviations, vocabularies and other preprocessing statistics on the training split, then apply them to validation and test. Fitting them on the full dataset leaks information about the held-out data.
+In scikit-learn, put preprocessing and the model inside a Pipeline and pass that to cross_val_score or GridSearchCV. Then each fold fits its preprocessing on its own training part, which avoids subtle leakage.
 <!-- today:end -->
