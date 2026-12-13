@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 4** · Dec 12, 2026
+**Day 5** · Dec 13, 2026
 
-### Use pipelines to prevent leakage
+### Target leakage hides in features
 
-In scikit-learn, put preprocessing and the model inside a Pipeline and pass that to cross_val_score or GridSearchCV. Then each fold fits its preprocessing on its own training part, which avoids subtle leakage.
+A feature that is only known after the outcome happens, like 'refund issued' when predicting fraud, can make a model look perfect in testing and fail in real use. Ask for every feature whether it would be available at prediction time.
 <!-- today:end -->
