@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 5** · Dec 13, 2026
+**Day 6** · Dec 14, 2026
 
-### Target leakage hides in features
+### Too good to be true usually is
 
-A feature that is only known after the outcome happens, like 'refund issued' when predicting fraud, can make a model look perfect in testing and fail in real use. Ask for every feature whether it would be available at prediction time.
+If a model suddenly gets near-perfect validation accuracy, check for leakage before celebrating. Common causes are duplicate rows across splits, ID columns that encode the label, and features computed from the target.
 <!-- today:end -->
