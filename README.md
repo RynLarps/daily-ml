@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 6** · Dec 14, 2026
+**Day 7** · Dec 15, 2026
 
-### Too good to be true usually is
+### Group-aware splits
 
-If a model suddenly gets near-perfect validation accuracy, check for leakage before celebrating. Common causes are duplicate rows across splits, ID columns that encode the label, and features computed from the target.
+If several rows come from the same patient, user or image source, keep each group entirely in one split. GroupKFold does this; a random split lets the model memorize the group instead of learning the task.
 <!-- today:end -->
