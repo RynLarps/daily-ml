@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 7** · Dec 15, 2026
+**Day 8** · Dec 16, 2026
 
-### Group-aware splits
+### Time series need time-ordered splits
 
-If several rows come from the same patient, user or image source, keep each group entirely in one split. GroupKFold does this; a random split lets the model memorize the group instead of learning the task.
+When data has a time order, train on the past and validate on the future. A random shuffle lets the model peek at future information, so use something like TimeSeriesSplit instead.
 <!-- today:end -->
