@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 8** · Dec 16, 2026
+**Day 9** · Dec 17, 2026
 
-### Time series need time-ordered splits
+### Stratify classification splits
 
-When data has a time order, train on the past and validate on the future. A random shuffle lets the model peek at future information, so use something like TimeSeriesSplit instead.
+For classification, use stratified splits so each split keeps roughly the same class proportions. This matters most when one class is rare, since a random split could leave almost none of it in validation.
 <!-- today:end -->
