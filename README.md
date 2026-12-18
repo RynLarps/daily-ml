@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 9** · Dec 17, 2026
+**Day 10** · Dec 18, 2026
 
-### Stratify classification splits
+### Watch for duplicates across splits
 
-For classification, use stratified splits so each split keeps roughly the same class proportions. This matters most when one class is rare, since a random split could leave almost none of it in validation.
+Near-duplicate images or texts in both train and test inflate scores. Deduplicate before splitting, or split by a key that groups duplicates together.
 <!-- today:end -->
