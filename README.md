@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 10** · Dec 18, 2026
+**Day 11** · Dec 19, 2026
 
-### Watch for duplicates across splits
+### Overfitting in one sentence
 
-Near-duplicate images or texts in both train and test inflate scores. Deduplicate before splitting, or split by a key that groups duplicates together.
+A model overfits when it does much better on training data than on unseen data because it learned noise and specifics instead of general patterns. The gap between training and validation scores is the main warning sign.
 <!-- today:end -->
