@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 12** · Dec 20, 2026
+**Day 13** · Dec 21, 2026
 
-### Underfitting is a real problem too
+### Read your learning curves
 
-If both training and validation scores are poor, the model is too simple or not trained enough. More regularization will not help here; try a bigger model, better features or longer training.
+Plot training and validation loss over epochs. If validation loss starts rising while training loss keeps falling, the model has begun to overfit and that point is a natural place to stop.
 <!-- today:end -->
