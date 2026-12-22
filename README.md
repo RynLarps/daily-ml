@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 13** · Dec 21, 2026
+**Day 14** · Dec 22, 2026
 
-### Read your learning curves
+### Early stopping
 
-Plot training and validation loss over epochs. If validation loss starts rising while training loss keeps falling, the model has begun to overfit and that point is a natural place to stop.
+Early stopping halts training when the validation metric stops improving for a set number of epochs, called the patience. Keep the weights from the best epoch, not the last one.
 <!-- today:end -->
