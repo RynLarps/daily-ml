@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 14** · Dec 22, 2026
+**Day 15** · Dec 23, 2026
 
-### Early stopping
+### Bias and variance
 
-Early stopping halts training when the validation metric stops improving for a set number of epochs, called the patience. Keep the weights from the best epoch, not the last one.
+High bias means the model is too simple and misses patterns; high variance means it is too sensitive to the specific training set. Most tuning is about finding a balance between the two.
 <!-- today:end -->
