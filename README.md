@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 15** · Dec 23, 2026
+**Day 16** · Dec 24, 2026
 
-### Bias and variance
+### More data often beats a fancier model
 
-High bias means the model is too simple and misses patterns; high variance means it is too sensitive to the specific training set. Most tuning is about finding a balance between the two.
+When a model overfits, collecting more representative training data is one of the most reliable fixes. Augmentation is a cheaper way to get some of the same effect.
 <!-- today:end -->
