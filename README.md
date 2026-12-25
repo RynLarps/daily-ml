@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 16** · Dec 24, 2026
+**Day 17** · Dec 25, 2026
 
-### More data often beats a fancier model
+### L2 regularization
 
-When a model overfits, collecting more representative training data is one of the most reliable fixes. Augmentation is a cheaper way to get some of the same effect.
+L2 regularization adds a penalty proportional to the sum of squared weights, which pushes weights toward small values. It tends to spread importance across many features rather than zeroing any out.
 <!-- today:end -->
