@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 17** · Dec 25, 2026
+**Day 18** · Dec 26, 2026
 
-### L2 regularization
+### L1 regularization
 
-L2 regularization adds a penalty proportional to the sum of squared weights, which pushes weights toward small values. It tends to spread importance across many features rather than zeroing any out.
+L1 regularization penalizes the sum of absolute weight values and can drive some weights to exactly zero. That makes it useful for feature selection in linear models, as in Lasso.
 <!-- today:end -->
