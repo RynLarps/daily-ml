@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 19** · Dec 27, 2026
+**Day 20** · Dec 28, 2026
 
-### The C in scikit-learn is inverse
+### Weight decay versus L2 in Adam
 
-In LogisticRegression and SVC, C is the inverse of regularization strength. A smaller C means stronger regularization, which is the opposite of alpha in Ridge and Lasso.
+With plain SGD, weight decay and an L2 penalty are equivalent, but with adaptive optimizers like Adam they are not. AdamW applies decoupled weight decay, which usually works better than adding L2 to the loss.
 <!-- today:end -->
