@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 20** · Dec 28, 2026
+**Day 21** · Dec 29, 2026
 
-### Weight decay versus L2 in Adam
+### Dropout basics
 
-With plain SGD, weight decay and an L2 penalty are equivalent, but with adaptive optimizers like Adam they are not. AdamW applies decoupled weight decay, which usually works better than adding L2 to the loss.
+Dropout randomly zeroes a fraction of activations during training so the network cannot rely too much on any single unit. It is turned off at evaluation time, which is why calling model.eval() matters.
 <!-- today:end -->
