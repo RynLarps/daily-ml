@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 21** · Dec 29, 2026
+**Day 23** · Dec 31, 2026
 
-### Dropout basics
+### Accuracy can lie
 
-Dropout randomly zeroes a fraction of activations during training so the network cannot rely too much on any single unit. It is turned off at evaluation time, which is why calling model.eval() matters.
+On imbalanced data, accuracy can look great while the model is useless. If 99% of emails are not spam, a model that always predicts 'not spam' scores 99% accuracy.
 <!-- today:end -->
