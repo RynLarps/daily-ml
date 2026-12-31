@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 23** · Dec 31, 2026
+**Day 24** · Jan 1, 2027
 
-### Accuracy can lie
+### Precision and recall
 
-On imbalanced data, accuracy can look great while the model is useless. If 99% of emails are not spam, a model that always predicts 'not spam' scores 99% accuracy.
+Precision is the fraction of predicted positives that are truly positive; recall is the fraction of actual positives that the model finds. Raising the decision threshold usually increases precision and lowers recall.
 <!-- today:end -->
