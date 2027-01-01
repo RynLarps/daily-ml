@@ -7,9 +7,9 @@ tips are in `tips.json`, the full history is in `log/`.
 ## today's tip
 
 <!-- today:start -->
-**Day 24** · Jan 1, 2027
+**Day 25** · Jan 2, 2027
 
-### Precision and recall
+### What F1 really is
 
-Precision is the fraction of predicted positives that are truly positive; recall is the fraction of actual positives that the model finds. Raising the decision threshold usually increases precision and lowers recall.
+F1 is the harmonic mean of precision and recall, 2PR/(P+R). It is low if either one is low, so it rewards models that balance the two.
 <!-- today:end -->
